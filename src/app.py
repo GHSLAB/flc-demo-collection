@@ -23,6 +23,7 @@ check_dependencies_version(
         {"name": "feffery_antd_components", "specifier": ">=0.4.0,<0.5.0"},
         {"name": "feffery_utils_components", "specifier": ">=0.3.2,<0.4.0"},
         {"name": "feffery_dash_utils", "specifier": ">=0.2.6"},
+        {"name": "feffery_leaflet_components", "specifier": ">=0.2.2"},
     ]
 )
 
@@ -100,4 +101,4 @@ def root_router(pathname, trigger):
 if __name__ == "__main__":
     # 非正式环境下开发调试预览用
     # 生产环境推荐使用gunicorn启动
-    app.run(debug=True)
+    app.run(debug=True, port=5000)

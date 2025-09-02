@@ -7,6 +7,7 @@ from dash.dependencies import Input, Output, State, ClientsideFunction
 from server import app
 from views.status_pages import _404
 from views.core_pages import (
+
     index,
     page1,
     sub_menu_page1,
@@ -15,6 +16,14 @@ from views.core_pages import (
     independent_page,
     independent_wildcard_page,
     url_params_page,
+    flc_map,  # 基础地图
+    flc_factcolumn,  # 这是由ADD_PAGE自动生成的 flc_factcolumn 页面的描述
+    flc_drawing_listener,  # 这是由ADD_PAGE自动生成的 flc_drawing_listener 页面的描述
+    flc_basemap,  # 地图底图,
+    flc_maplistener_gpd,  # 自动根据地图监听范围筛选几何
+    flc_map_listener,  # 地图属性监听
+    flc_map_state_cache,  # 保存地图操作状态
+    flc_fac_legend,  # 使用fac组件创建图例
 )
 
 # 路由配置参数
@@ -158,6 +167,30 @@ def core_router(
 
     ### ADD_PAGE 逻辑插入位置
     ### NEW_PAGE_TARGET
+    # 使用fac组件创建图例
+    elif pathname == "/core/flc_fac_legend":
+        page_content = flc_fac_legend.render()
+    # 保存地图操作状态
+    elif pathname == "/core/flc_map_state_cache":
+        page_content = flc_map_state_cache.render()
+    # 自动根据地图监听范围筛选几何
+    elif pathname == "/core/flc_maplisten_gpd":
+        page_content = flc_maplistener_gpd.render()
+    # 地图底图
+    elif pathname == "/core/flc_basemap":
+        page_content = flc_basemap.render()
+    # 这是由ADD_PAGE自动生成的 flc_drawing_listener 页面的描述
+    elif pathname == "/core/flc_drawing_listener":
+        page_content = flc_drawing_listener.render()
+    # 这是由ADD_PAGE自动生成的 flc_factcolumn 页面的描述
+    elif pathname == "/core/flc_factcolumn":
+        page_content = flc_factcolumn.render()
+    # flc基础地图示例
+    elif pathname == "/core/flc_map":
+        page_content = flc_map.render()
+    # 地图属性监听
+    elif pathname == "/core/flc_map_listen":
+        page_content = flc_map_listener.render()
 
     # 多标签页形式
     if page_config.get("core_layout_type") == "tabs":
